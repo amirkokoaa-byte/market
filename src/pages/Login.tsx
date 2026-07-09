@@ -79,11 +79,6 @@ export const Login = () => {
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-slate-100 text-center">
-          <p className="text-xs text-slate-400">
-            للتجربة: ادخل باسم المستخدم <span className="font-mono text-slate-600 bg-slate-100 px-1 rounded">admin</span> وكلمة المرور <span className="font-mono text-slate-600 bg-slate-100 px-1 rounded">123</span>
-          </p>
-        </div>
       </div>
     </div>
   );

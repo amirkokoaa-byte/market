@@ -59,7 +59,7 @@ export const Reports = () => {
 
     const dayExpenses = expenses.filter(e => e.date.startsWith(dateStr));
     const totalExpenses = dayExpenses.reduce((sum, e) => sum + e.amount, 0);
-    const netProfit = totalProfit - totalExpenses - totalDamages - stocktakeShortage + stocktakeSurplus;
+    const netProfit = Number((totalProfit - totalExpenses - totalDamages - stocktakeShortage + stocktakeSurplus).toFixed(2));
 
     return { totalSales, totalPurchases, netSales, netPurchases, totalSalesReturns, totalPurchaseReturns, totalDamages, stocktakeShortage, stocktakeSurplus, totalProfit, totalExpenses, netProfit, salesCount: daySales.length, returnCount: daySalesReturns.length, totalPointsDiscount };
   };
@@ -106,7 +106,7 @@ export const Reports = () => {
 
     const monthExpenses = expenses.filter(e => e.date.startsWith(monthStr));
     const totalExpenses = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
-    const netProfit = totalProfit - totalExpenses - totalDamages - stocktakeShortage + stocktakeSurplus;
+    const netProfit = Number((totalProfit - totalExpenses - totalDamages - stocktakeShortage + stocktakeSurplus).toFixed(2));
 
     return { totalSales, totalPurchases, netSales, netPurchases, totalSalesReturns, totalPurchaseReturns, totalDamages, stocktakeShortage, stocktakeSurplus, totalProfit, totalExpenses, netProfit, salesCount: monthSales.length, returnCount: monthSalesReturns.length, totalPointsDiscount };
   };

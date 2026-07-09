@@ -120,7 +120,7 @@ export const DatabaseProvider = ({ children }: { children: ReactNode }) => {
         id: uuidv4(),
         name: 'مدير النظام الرئيسي',
         username: 'admin',
-        password: '123',
+        password: 'admin',
         role: 'admin',
         createdAt: new Date().toISOString()
       };

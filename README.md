@@ -1,20 +1,48 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# نظام إدارة السوبر ماركت الذكي
 
-# Run and deploy your AI Studio app
+هذا المشروع عبارة عن نظام متكامل لإدارة السوبر ماركت مبني باستخدام تقنيات الويب الحديثة (React + TypeScript + Tailwind CSS).
 
-This contains everything you need to run your app locally.
+## متطلبات تشغيل المشروع
+لتشغيل المشروع محلياً، يجب أن يكون لديك:
+- **Node.js** إصدار 18 أو أحدث.
+- **npm** أو **yarn** كمدير للحزم.
 
-View your app in AI Studio: https://ai.studio/apps/bdb32ff9-730f-44bb-ae5f-6bbf2331c550
+## خطوات الإعداد والتشغيل
+1. **تثبيت الحزم (Dependencies):**
+   ```bash
+   npm install
+   ```
 
-## Run Locally
+2. **تشغيل نسخة التطوير (Development Server):**
+   ```bash
+   npm run dev
+   ```
+   سيتم تشغيل السيرفر المحلي عادة على الرابط `http://localhost:3000`.
 
-**Prerequisites:**  Node.js
+3. **بناء نسخة الإنتاج (Production Build):**
+   ```bash
+   npm run build
+   ```
+   سيتم تجميع الملفات وتجهيزها في مجلد `dist/` لرفعها على أي استضافة تدعم المواقع الثابتة (Static Hosting).
 
+## إعداد قاعدة البيانات (Firebase Realtime Database)
+النظام يدعم المزامنة السحابية عبر Firebase.
+1. قم بإنشاء مشروع جديد على [Firebase Console](https://console.firebase.google.com/).
+2. أضف تطبيق ويب (Web App) جديد.
+3. قم بإنشاء Realtime Database وتأكد من ضبط القواعد (Rules) لتسمح بالقراءة والكتابة للمصادق عليهم (أو مفتوحة للاختبار فقط):
+   ```json
+   {
+     "rules": {
+       ".read": "true",
+       ".write": "true"
+     }
+   }
+   ```
+4. انسخ إعدادات الـ Config الخاصة بـ Firebase والصقها في ملف `.env.example` أو مباشرة في الإعدادات داخل الكود حسب التهيئة.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## حساب المشرف الافتراضي (Default Admin Credentials)
+لأول مرة عند تشغيل النظام، يمكنك تسجيل الدخول باستخدام الحساب الافتراضي التالي:
+- **اسم المستخدم:** `admin`
+- **كلمة المرور:** `admin`
+
+> **ملاحظة هامة:** يُرجى تغيير الحساب وكلمات المرور الافتراضية وإضافة حسابات فعلية من قسم "إعدادات الموظفين" فور الدخول لضمان أمان النظام.
