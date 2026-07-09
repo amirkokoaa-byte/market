@@ -57,7 +57,7 @@ export const Login = () => {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl pr-10 pl-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all placeholder:text-slate-400"
-                placeholder="••••••••"
+                placeholder=""
                 dir="ltr"
                 style={{ textAlign: 'right' }}
               />

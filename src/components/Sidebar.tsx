@@ -37,7 +37,7 @@ type NavItem = {
   roles: Role[];
 };
 
-const navItems: NavItem[] = [
+export const navItems: NavItem[] = [
   { icon: LayoutDashboard, label: 'لوحة القيادة', path: '/', roles: ['admin', 'manager', 'supervisor'] },
   { icon: ShoppingCart, label: 'نقطة البيع', path: '/pos', roles: ['admin', 'manager', 'supervisor', 'employee'] },
   { icon: Bike, label: 'طلبات التوصيل', path: '/delivery', roles: ['admin', 'manager', 'supervisor'] },
@@ -70,9 +70,14 @@ const roleLabels: Record<Role, string> = {
 export const Sidebar = () => {
   const { currentUser, config } = useDatabase();
 
-  const filteredNavItems = navItems.filter(item => 
-    currentUser && item.roles.includes(currentUser.role)
-  );
+  const filteredNavItems = navItems.filter(item => {
+    if (!currentUser) return false;
+    if (currentUser.allowedPaths && currentUser.allowedPaths.length > 0) {
+      if (currentUser.role === 'admin') return true;
+      return currentUser.allowedPaths.includes(item.path);
+    }
+    return item.roles.includes(currentUser.role);
+  });
 
   return (
     <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col h-screen shrink-0 transition-all duration-300">

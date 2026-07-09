@@ -51,6 +51,7 @@ export interface User {
   hireDate?: string;
   photoUrl?: string;
   createdAt: string;
+  allowedPaths?: string[];
 }
 
 export interface AttendanceRecord {
@@ -86,6 +87,7 @@ export interface Supplier {
   company?: string;
   balance: number; // Positive means we owe them, negative means they owe us
   createdAt: string;
+  allowedPaths?: string[];
 }
 
 export interface PurchaseItem {
@@ -155,6 +157,7 @@ export interface Product {
   expiryDate?: string;
   batches?: ProductBatch[];
   createdAt: string;
+  allowedPaths?: string[];
   updatedAt: string;
 }
 
@@ -173,6 +176,7 @@ export interface Customer {
   creditLimit?: number; // For tracking allowed debt
   points?: number; // Loyalty points balance
   createdAt: string;
+  allowedPaths?: string[];
 }
 
 export interface Sale {
