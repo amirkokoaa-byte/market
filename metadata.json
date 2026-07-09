@@ -1,0 +1,8 @@
+{
+  "name": "إدارة السوبر ماركت",
+  "description": "برنامج احترافي لإدارة السوبر ماركت باللغة العربية",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
